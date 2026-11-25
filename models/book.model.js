@@ -1,22 +1,31 @@
 const { DataTypes } = require("sequelize");
 
 const bookModel = (db) => {
-    return db.define("Book", {
-            id: {
-                type: DataTypes.UUID,
-                allowNull: false,
-                primaryKey: true,
-                defaultValue: DataTypes.UUIDV4,
-            },
-            title: {
-                type: DataTypes.STRING,
-                allowNull: false,
-            },
-            author: {
-                type: DataTypes.STRING,
-                allowNull: false,
-            },
-    });
+	return db.define("Book", {
+		id: {
+			type: DataTypes.UUID,
+			allowNull: false,
+			primaryKey: true,
+			defaultValue: DataTypes.UUIDV4,
+		},
+		title: {
+			type: DataTypes.STRING,
+			allowNull: false,
+		},
+		author: {
+			type: DataTypes.STRING,
+			allowNull: false,
+		},
+		isAvailable: {
+			type: DataTypes.BOOLEAN,
+			allowNull: false,
+			defaultValue: true,
+		},
+		borrowerId: {
+			type: DataTypes.UUID,
+			allowNull: true,
+		},
+	});
 };
 
 module.exports = { bookModel };

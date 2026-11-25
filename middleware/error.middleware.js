@@ -1,11 +1,23 @@
 const errorHandler = (err, req, res, next) => {
-	res.json({
-		Error: {
-			Code: 500,
-			message: err.message
+	if (res.headersSent) return next(err);
+
+	let status = Number(err.status || err.statusCode);
+	if (!status || status < 400) {
+		if (err.name === "SequelizeValidationError" || err.name === "SequelizeUniqueConstraintError") {
+			status = 400;
+		} else if (res.statusCode >= 400) {
+			status = res.statusCode;
+		} else {
+			status = 500;
 		}
-	})
+	}
+
+	res.status(status).json({
+		error: {
+			code: status,
+			message: err.message,
+		},
+	});
 };
 
-// export to server.js
 module.exports = { errorHandler };
