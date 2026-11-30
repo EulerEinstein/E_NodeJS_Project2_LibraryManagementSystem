@@ -1,43 +1,28 @@
 const path = require("path");
+const { name, version } = require("../package.json");
 const swaggerJsdoc = require("swagger-jsdoc");
 
-const swaggerSpec = swaggerJsdoc({
+// This swaggerConfig object will tell swagger-jsdoc:
+// "Here are the settings you should use when generating my API documentation."
+const swaggerConfig = {
 	definition: {
-		openapi: "3.0.3",
+		openapi: "3.0.0",
 		info: {
-			title: "Library Management System API",
-			version: "1.0.0",
-			description: "Books, users, roles, and lending history. Authenticated routes use the session cookie from POST /api/users/login.",
-		},
-		servers: [{ url: "/" }],
-		tags: [
-			{ name: "Users" },
-			{ name: "Books" },
-			{ name: "Transactions" },
-			{ name: "Roles" },
-			{ name: "Admin" },
-		],
-		components: {
-			securitySchemes: {
-				session: { type: "apiKey", in: "cookie", name: "connect.sid" },
-			},
-			schemas: {
-				error: {
-					type: "object",
-					properties: {
-						error: {
-							type: "object",
-							properties: {
-								code: { type: "integer" },
-								message: { type: "string" },
-							},
-						},
-					},
-				},
-			},
+			title: name,
+			version,
 		},
 	},
-	apis: [path.join(__dirname, "openapi.js")],
-});
+	// Which route should it look for.
+	// The files in the folders to be scanned by the swaggerConfig
+	// (resolved from this file so the docs build no matter where the server is started from;
+	// glob patterns need forward slashes, so Windows backslashes are swapped)
+	apis: [
+		path.join(__dirname, "../routers/*.js").replace(/\\/g, "/"),
+		path.join(__dirname, "../models/*.js").replace(/\\/g, "/"),
+	],
+};
 
-module.exports = { swaggerSpec };
+// Generate the swagger specification
+const swaggerSpecification = swaggerJsdoc(swaggerConfig);
+
+module.exports = { swaggerSpecification };

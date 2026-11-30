@@ -6,8 +6,6 @@ const { PORT, SESSION_SECRET } = require("./config/env.config");
 const session = require("express-session");
 const passport = require("passport");
 const { initPassport } = require("./utils/passport.utils");
-const swaggerUi = require("swagger-ui-express");
-const { swaggerSpec } = require("./config/swagger.config");
 
 initPassport(passport);
 const app = express();
@@ -24,13 +22,12 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/api", router);
 app.use(errorHandler);
 
 const server = app.listen(PORT, async () => {
 	console.log("Server is running on port", PORT);
-	console.log("API docs at http://localhost:" + PORT + "/api-docs");
+	console.log("API docs at http://localhost:" + PORT + "/api/docs");
 	try {
 		await db.sync();
 		await ensureLendingSchema();

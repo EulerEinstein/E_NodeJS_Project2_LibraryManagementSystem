@@ -26,6 +26,190 @@ const bookPatch = {
 	author: { type: "string", max: 255 },
 };
 
+/**
+ * @openapi
+ * /api/books:
+ *   get:
+ *     tags:
+ *       - Books
+ *     summary: Get all the books
+ *     parameters:
+ *       - in: query
+ *         name: title
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: author
+ *         schema:
+ *           type: string
+ *       - in: query
+ *         name: isAvailable
+ *         schema:
+ *           type: boolean
+ *     responses:
+ *       200:
+ *         description: Success, return all the books in array
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: "#/components/schemas/BookDto"
+ *       400:
+ *         $ref: "#/components/responses/BadRequest"
+ *       401:
+ *         $ref: "#/components/responses/Unauthorized"
+ *       403:
+ *         $ref: "#/components/responses/Forbidden"
+ *       500:
+ *         $ref: "#/components/responses/ServerError"
+ *   post:
+ *     tags:
+ *       - Books
+ *     summary: Create a new book
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/CreateBookDto"
+ *     responses:
+ *       201:
+ *         description: Created new book
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/BookDto"
+ *       400:
+ *         $ref: "#/components/responses/BadRequest"
+ *       401:
+ *         $ref: "#/components/responses/Unauthorized"
+ *       403:
+ *         $ref: "#/components/responses/Forbidden"
+ *       500:
+ *         $ref: "#/components/responses/ServerError"
+ * /api/books/{id}:
+ *   get:
+ *     tags:
+ *       - Books
+ *     summary: Get a book by id
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Success, return the book
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/BookDto"
+ *       400:
+ *         $ref: "#/components/responses/BadRequest"
+ *       401:
+ *         $ref: "#/components/responses/Unauthorized"
+ *       403:
+ *         $ref: "#/components/responses/Forbidden"
+ *       404:
+ *         $ref: "#/components/responses/NotFound"
+ *       500:
+ *         $ref: "#/components/responses/ServerError"
+ *   patch:
+ *     tags:
+ *       - Books
+ *     summary: Update a book by id
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/UpdateBookDto"
+ *     responses:
+ *       200:
+ *         description: Successfully updated the book
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/BookDto"
+ *       400:
+ *         $ref: "#/components/responses/BadRequest"
+ *       401:
+ *         $ref: "#/components/responses/Unauthorized"
+ *       403:
+ *         $ref: "#/components/responses/Forbidden"
+ *       404:
+ *         $ref: "#/components/responses/NotFound"
+ *       500:
+ *         $ref: "#/components/responses/ServerError"
+ *   delete:
+ *     tags:
+ *       - Books
+ *     summary: Delete a book by id
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       204:
+ *         description: Successfully deleted the book
+ *       400:
+ *         $ref: "#/components/responses/BadRequest"
+ *       401:
+ *         $ref: "#/components/responses/Unauthorized"
+ *       403:
+ *         $ref: "#/components/responses/Forbidden"
+ *       404:
+ *         $ref: "#/components/responses/NotFound"
+ *       500:
+ *         $ref: "#/components/responses/ServerError"
+ * /api/books/{id}/lend:
+ *   patch:
+ *     tags:
+ *       - Books
+ *     summary: Lend a book to a user, or mark it as returned
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/LendBookDto"
+ *     responses:
+ *       200:
+ *         description: Book updated and transaction stored
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: "#/components/schemas/LendResultDto"
+ *       400:
+ *         $ref: "#/components/responses/BadRequest"
+ *       401:
+ *         $ref: "#/components/responses/Unauthorized"
+ *       403:
+ *         $ref: "#/components/responses/Forbidden"
+ *       404:
+ *         $ref: "#/components/responses/NotFound"
+ *       409:
+ *         $ref: "#/components/responses/Conflict"
+ *       500:
+ *         $ref: "#/components/responses/ServerError"
+ */
+
 router.route("/")
 	.post(
 		isAuthenticated,

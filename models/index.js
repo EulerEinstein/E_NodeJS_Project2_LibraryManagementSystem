@@ -1,4 +1,59 @@
 const Sequelize = require("sequelize");
+
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     ErrorDto:
+ *       type: object
+ *       properties:
+ *         error:
+ *           type: object
+ *           properties:
+ *             code:
+ *               type: integer
+ *               default: 404
+ *             message:
+ *               type: string
+ *               default: Book with specified id does not exist
+ *   responses:
+ *     BadRequest:
+ *       description: Bad or unexpected input
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/ErrorDto"
+ *     Unauthorized:
+ *       description: User is not logged in
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/ErrorDto"
+ *     Forbidden:
+ *       description: Logged in, but not allowed to use this route
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/ErrorDto"
+ *     NotFound:
+ *       description: Record with specified id does not exist
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/ErrorDto"
+ *     Conflict:
+ *       description: Book is not in the required state (already lent, or not lent)
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/ErrorDto"
+ *     ServerError:
+ *       description: Internal server error
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: "#/components/schemas/ErrorDto"
+ */
 const { bookModel } = require("./book.model");
 const { userModel } = require("./user.model");
 const { roleModel } = require("./role.model");
